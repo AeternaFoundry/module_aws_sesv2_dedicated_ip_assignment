@@ -4,5 +4,13 @@ resource "aws_sesv2_dedicated_ip_assignment" "sesv2_dedicated_ip_assignments" {
   destination_pool_name = each.value.destination_pool_name
   ip                    = each.value.ip
   region                = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
